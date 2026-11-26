@@ -13,8 +13,140 @@ class saglikRandevusu(temelRandevu):
         self.maliyetMiktari = maliyetMiktari
         self.randevuDurumu = randevuDurumu
 
+def hizmetSecenekleriGoster():
+    print("1 - Diyetisyen Danışmanlığı (800 TL)")
+    print("2 - Masaj Terapisi (1200 TL)")
+    print("3 - Kişisel Antrenör (700 TL)")
+    print("4 - Fizyoterapi (1500 TL)")
+    print("5 - Yoga Seansı (500 TL)")
+
+def hizmetBilgisiGetir(secilenNo):
+    if secilenNo == "1":
+        return "Diyetisyen Danışmanlığı", 800, 300
+    elif secilenNo == "2":
+        return "Masaj Terapisi", 1200, 450
+    elif secilenNo == "3":
+        return "Kişisel Antrenör", 700, 250
+    elif secilenNo == "4":
+        return "Fizyoterapi", 1500, 600
+    elif secilenNo == "5":
+        return "Yoga Seansı", 500, 150
+    else:
+        return None, None, None
+
+def tarihKontrol(tarihMetni):
+    try:
+        bolumler = tarihMetni.split(".")
+        if len(bolumler) != 3:
+            return False
+        gun = int(bolumler[0])
+        ay = int(bolumler[1])
+        yil = int(bolumler[2])
+        if gun < 1 or gun > 31:
+            return False
+        if ay < 1 or ay > 12:
+            return False
+        if yil < 2020 or yil > 2035:
+            return False
+        return True
+    except:
+        return False
+
+def saatKontrol(saatMetni):
+    try:
+        bolumler = saatMetni.split(":")
+        if len(bolumler) != 2:
+            return False
+        saat = int(bolumler[0])
+        dakika = int(bolumler[1])
+        if saat < 0 or saat > 23:
+            return False
+        if dakika < 0 or dakika > 59:
+            return False
+        return True
+    except:
+        return False
+
+def saatCakismasiVarMi(randevuListesi, kontrolTarihi, kontrolSaati):
+    for randevu in randevuListesi:
+        if randevu.randevuTarihi == kontrolTarihi and randevu.randevuSaati == kontrolSaati:
+            if randevu.randevuDurumu != "İptal Edildi":
+                return True
+    return False
+
+def yeniIdBul(randevuListesi):
+    if len(randevuListesi) == 0:
+        return 1
+    enYuksekId = 0
+    for r in randevuListesi:
+        if r.randevuId > enYuksekId:
+            enYuksekId = r.randevuId
+    return enYuksekId + 1
+
+def randevuEkle(randevuListesi):
+    print("\n--- YENİ RANDEVU EKLE ---")
+    musteriAdi = input("Müşteri Adı Soyadı: ").strip()
+    if len(musteriAdi) == 0:
+        print("HATA: Müşteri adı boş bırakılamaz!")
+        return
+
+    randevuTarihi = input("Randevu Tarihi (GG.AA.YYYY): ").strip()
+    if not tarihKontrol(randevuTarihi):
+        print("HATA: Geçersiz tarih girdiniz! (Örnek: 15.12.2026)")
+        return
+
+    randevuSaati = input("Randevu Saati (SS:DD, Örnek: 14:00): ").strip()
+    if not saatKontrol(randevuSaati):
+        print("HATA: Geçersiz saat girdiniz! (Örnek: 14:00)")
+        return
+
+    if saatCakismasiVarMi(randevuListesi, randevuTarihi, randevuSaati):
+        print("HATA: Belirtilen tarih ve saatte aktif bir randevu zaten bulunmaktadır!")
+        return
+
+    print("\nHizmet Seçenekleri:")
+    hizmetSecenekleriGoster()
+    secilenNo = input("Lütfen hizmet numarasını seçiniz (1-5): ").strip()
+    hizmetAdi, ucret, maliyet = hizmetBilgisiGetir(secilenNo)
+    if hizmetAdi is None:
+        print("HATA: Geçersiz bir hizmet numarası seçtiniz!")
+        return
+
+    yeniId = yeniIdBul(randevuListesi)
+    yeniRandevu = saglikRandevusu(yeniId, musteriAdi, randevuTarihi, randevuSaati, hizmetAdi, ucret, maliyet, "Bekliyor")
+    randevuListesi.append(yeniRandevu)
+    print(f"\nRandevu başarıyla oluşturuldu! Randevu ID: {yeniId}")
+
+def randevulariListele(randevuListesi):
+    print("\n--- KAYITLI RANDEVULAR LİSTESİ ---")
+    if len(randevuListesi) == 0:
+        print("Sistemde henüz kayıtlı bir randevu bulunmamaktadır.")
+        return
+
+    print("=" * 95)
+    print(f"{'ID':<4} | {'Müşteri Adı':<22} | {'Tarih':<10} | {'Saat':<6} | {'Hizmet Türü':<25} | {'Ücret':<8} | {'Durum':<12}")
+    print("=" * 95)
+    for r in randevuListesi:
+        print(f"{r.randevuId:<4} | {r.musteriAdi:<22} | {r.randevuTarihi:<10} | {r.randevuSaati:<6} | {r.hizmetTuru:<25} | {r.ucretMiktari:<5} TL | {r.randevuDurumu:<12}")
+    print("=" * 95)
+
 def anaMenu():
-    print("Randevu Takip Sistemi Hazirlaniyor")
+    randevuListesi = []
+    while True:
+        print("\n" + "=" * 48)
+        print("   SAĞLIKLI YAŞAM MERKEZİ RANDEVU SİSTEMİ")
+        print("=" * 48)
+        print("1 - Randevu Ekle")
+        print("2 - Randevuları Listele")
+        print("0 - Çıkış")
+        print("=" * 48)
+        secim = input("Lütfen bir işlem seçiniz: ").strip()
+        if secim == "1":
+            randevuEkle(randevuListesi)
+        elif secim == "2":
+            randevulariListele(randevuListesi)
+        elif secim == "0":
+            break
 
 if __name__ == "__main__":
     anaMenu()
