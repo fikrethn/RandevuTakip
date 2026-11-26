@@ -130,6 +130,81 @@ def randevulariListele(randevuListesi):
         print(f"{r.randevuId:<4} | {r.musteriAdi:<22} | {r.randevuTarihi:<10} | {r.randevuSaati:<6} | {r.hizmetTuru:<25} | {r.ucretMiktari:<5} TL | {r.randevuDurumu:<12}")
     print("=" * 95)
 
+def randevuAra(randevuListesi):
+    print("\n--- RANDEVU ARAMA ---")
+    arananAd = input("Aramak istediğiniz müşteri adını yazınız: ").strip().lower()
+    if len(arananAd) == 0:
+        print("HATA: Arama için isim girmelisiniz!")
+        return
+
+    bulunanlar = []
+    for r in randevuListesi:
+        if arananAd in r.musteriAdi.lower():
+            bulunanlar.append(r)
+
+    if len(bulunanlar) == 0:
+        print("Aradığınız isimle eşleşen randevu bulunamadı.")
+    else:
+        print(f"\nToplam {len(bulunanlar)} adet eşleşen kayıt bulundu:")
+        print("=" * 95)
+        print(f"{'ID':<4} | {'Müşteri Adı':<22} | {'Tarih':<10} | {'Saat':<6} | {'Hizmet Türü':<25} | {'Ücret':<8} | {'Durum':<12}")
+        print("=" * 95)
+        for r in bulunanlar:
+            print(f"{r.randevuId:<4} | {r.musteriAdi:<22} | {r.randevuTarihi:<10} | {r.randevuSaati:<6} | {r.hizmetTuru:<25} | {r.ucretMiktari:<5} TL | {r.randevuDurumu:<12}")
+        print("=" * 95)
+
+def randevuIptalEt(randevuListesi):
+    print("\n--- RANDEVU İPTAL ETME ---")
+    try:
+        iptalId = int(input("İptal etmek istediğiniz randevunun ID numarasını giriniz: "))
+    except:
+        print("HATA: Lütfen geçerli bir sayısal ID giriniz!")
+        return
+
+    hedefRandevu = None
+    for r in randevuListesi:
+        if r.randevuId == iptalId:
+            hedefRandevu = r
+            break
+
+    if hedefRandevu is None:
+        print("HATA: Bu ID numarasına sahip bir randevu bulunamadı!")
+        return
+
+    if hedefRandevu.randevuDurumu == "İptal Edildi":
+        print("Bilgi: Bu randevu zaten daha önce iptal edilmiştir.")
+    elif hedefRandevu.randevuDurumu == "Tamamlandı":
+        print("HATA: Tamamlanmış olan randevular iptal edilemez!")
+    else:
+        hedefRandevu.randevuDurumu = "İptal Edildi"
+        print(f"{iptalId} numaralı randevu başarıyla iptal edildi.")
+
+def randevuTamamla(randevuListesi):
+    print("\n--- RANDEVU TAMAMLAMA ---")
+    try:
+        tamamId = int(input("Tamamlandı olarak işaretlenecek randevu ID numarasını giriniz: "))
+    except:
+        print("HATA: Lütfen geçerli bir sayısal ID giriniz!")
+        return
+
+    hedefRandevu = None
+    for r in randevuListesi:
+        if r.randevuId == tamamId:
+            hedefRandevu = r
+            break
+
+    if hedefRandevu is None:
+        print("HATA: Bu ID numarasına sahip bir randevu bulunamadı!")
+        return
+
+    if hedefRandevu.randevuDurumu == "Tamamlandı":
+        print("Bilgi: Bu randevu zaten tamamlanmış olarak görünüyor.")
+    elif hedefRandevu.randevuDurumu == "İptal Edildi":
+        print("HATA: İptal edilmiş bir randevu tamamlandı olarak işaretlenemez!")
+    else:
+        hedefRandevu.randevuDurumu = "Tamamlandı"
+        print(f"{tamamId} numaralı randevu başarıyla tamamlandı olarak işaretlendi.")
+
 def anaMenu():
     randevuListesi = []
     while True:
@@ -138,13 +213,22 @@ def anaMenu():
         print("=" * 48)
         print("1 - Randevu Ekle")
         print("2 - Randevuları Listele")
+        print("3 - Randevu Ara (Müşteri Adına Göre)")
+        print("4 - Randevu İptal Et")
+        print("5 - Randevu Tamamla")
         print("0 - Çıkış")
         print("=" * 48)
-        secim = input("Lütfen bir işlem seçiniz: ").strip()
+        secim = input("Lütfen bir işlem seçiniz (0-5): ").strip()
         if secim == "1":
             randevuEkle(randevuListesi)
         elif secim == "2":
             randevulariListele(randevuListesi)
+        elif secim == "3":
+            randevuAra(randevuListesi)
+        elif secim == "4":
+            randevuIptalEt(randevuListesi)
+        elif secim == "5":
+            randevuTamamla(randevuListesi)
         elif secim == "0":
             break
 
