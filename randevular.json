@@ -1,0 +1,222 @@
+[
+    {
+        "randevuId": 1,
+        "musteriAdi": "Ahmet Yılmaz",
+        "randevuTarihi": "10.11.2026",
+        "randevuSaati": "09:00",
+        "hizmetTuru": "Diyetisyen Danışmanlığı",
+        "ucretMiktari": 800,
+        "maliyetMiktari": 300,
+        "randevuDurumu": "Tamamlandı"
+    },
+    {
+        "randevuId": 2,
+        "musteriAdi": "Ayşe Kaya",
+        "randevuTarihi": "10.11.2026",
+        "randevuSaati": "11:00",
+        "hizmetTuru": "Masaj Terapisi",
+        "ucretMiktari": 1200,
+        "maliyetMiktari": 450,
+        "randevuDurumu": "Tamamlandı"
+    },
+    {
+        "randevuId": 3,
+        "musteriAdi": "Mehmet Demir",
+        "randevuTarihi": "11.11.2026",
+        "randevuSaati": "10:00",
+        "hizmetTuru": "Kişisel Antrenör",
+        "ucretMiktari": 700,
+        "maliyetMiktari": 250,
+        "randevuDurumu": "Tamamlandı"
+    },
+    {
+        "randevuId": 4,
+        "musteriAdi": "Zeynep Çelik",
+        "randevuTarihi": "11.11.2026",
+        "randevuSaati": "14:00",
+        "hizmetTuru": "Fizyoterapi",
+        "ucretMiktari": 1500,
+        "maliyetMiktari": 600,
+        "randevuDurumu": "Tamamlandı"
+    },
+    {
+        "randevuId": 5,
+        "musteriAdi": "Can Öztürk",
+        "randevuTarihi": "12.11.2026",
+        "randevuSaati": "09:00",
+        "hizmetTuru": "Yoga Seansı",
+        "ucretMiktari": 500,
+        "maliyetMiktari": 150,
+        "randevuDurumu": "Tamamlandı"
+    },
+    {
+        "randevuId": 6,
+        "musteriAdi": "Elif Aydın",
+        "randevuTarihi": "12.11.2026",
+        "randevuSaati": "13:00",
+        "hizmetTuru": "Diyetisyen Danışmanlığı",
+        "ucretMiktari": 800,
+        "maliyetMiktari": 300,
+        "randevuDurumu": "Tamamlandı"
+    },
+    {
+        "randevuId": 7,
+        "musteriAdi": "Burak Şahin",
+        "randevuTarihi": "13.11.2026",
+        "randevuSaati": "10:00",
+        "hizmetTuru": "Masaj Terapisi",
+        "ucretMiktari": 1200,
+        "maliyetMiktari": 450,
+        "randevuDurumu": "Tamamlandı"
+    },
+    {
+        "randevuId": 8,
+        "musteriAdi": "Merve Koç",
+        "randevuTarihi": "13.11.2026",
+        "randevuSaati": "15:00",
+        "hizmetTuru": "Fizyoterapi",
+        "ucretMiktari": 1500,
+        "maliyetMiktari": 600,
+        "randevuDurumu": "İptal Edildi"
+    },
+    {
+        "randevuId": 9,
+        "musteriAdi": "Emre Arslan",
+        "randevuTarihi": "14.11.2026",
+        "randevuSaati": "11:00",
+        "hizmetTuru": "Kişisel Antrenör",
+        "ucretMiktari": 700,
+        "maliyetMiktari": 250,
+        "randevuDurumu": "Tamamlandı"
+    },
+    {
+        "randevuId": 10,
+        "musteriAdi": "Fatma Yıldız",
+        "randevuTarihi": "14.11.2026",
+        "randevuSaati": "16:00",
+        "hizmetTuru": "Yoga Seansı",
+        "ucretMiktari": 500,
+        "maliyetMiktari": 150,
+        "randevuDurumu": "Tamamlandı"
+    },
+    {
+        "randevuId": 11,
+        "musteriAdi": "Kemal Polat",
+        "randevuTarihi": "15.11.2026",
+        "randevuSaati": "09:00",
+        "hizmetTuru": "Fizyoterapi",
+        "ucretMiktari": 1500,
+        "maliyetMiktari": 600,
+        "randevuDurumu": "Tamamlandı"
+    },
+    {
+        "randevuId": 12,
+        "musteriAdi": "Gamze Aksoy",
+        "randevuTarihi": "15.11.2026",
+        "randevuSaati": "14:00",
+        "hizmetTuru": "Diyetisyen Danışmanlığı",
+        "ucretMiktari": 800,
+        "maliyetMiktari": 300,
+        "randevuDurumu": "Tamamlandı"
+    },
+    {
+        "randevuId": 13,
+        "musteriAdi": "Serkan Doğan",
+        "randevuTarihi": "16.11.2026",
+        "randevuSaati": "10:00",
+        "hizmetTuru": "Masaj Terapisi",
+        "ucretMiktari": 1200,
+        "maliyetMiktari": 450,
+        "randevuDurumu": "Tamamlandı"
+    },
+    {
+        "randevuId": 14,
+        "musteriAdi": "Derya Kılıç",
+        "randevuTarihi": "16.11.2026",
+        "randevuSaati": "15:00",
+        "hizmetTuru": "Yoga Seansı",
+        "ucretMiktari": 500,
+        "maliyetMiktari": 150,
+        "randevuDurumu": "İptal Edildi"
+    },
+    {
+        "randevuId": 15,
+        "musteriAdi": "Hakan Özdemir",
+        "randevuTarihi": "17.11.2026",
+        "randevuSaati": "11:00",
+        "hizmetTuru": "Kişisel Antrenör",
+        "ucretMiktari": 700,
+        "maliyetMiktari": 250,
+        "randevuDurumu": "Tamamlandı"
+    },
+    {
+        "randevuId": 16,
+        "musteriAdi": "Seda Kurt",
+        "randevuTarihi": "17.11.2026",
+        "randevuSaati": "14:00",
+        "hizmetTuru": "Fizyoterapi",
+        "ucretMiktari": 1500,
+        "maliyetMiktari": 600,
+        "randevuDurumu": "Tamamlandı"
+    },
+    {
+        "randevuId": 17,
+        "musteriAdi": "Barış Yavuz",
+        "randevuTarihi": "18.11.2026",
+        "randevuSaati": "09:00",
+        "hizmetTuru": "Diyetisyen Danışmanlığı",
+        "ucretMiktari": 800,
+        "maliyetMiktari": 300,
+        "randevuDurumu": "Tamamlandı"
+    },
+    {
+        "randevuId": 18,
+        "musteriAdi": "Ebru Çetin",
+        "randevuTarihi": "18.11.2026",
+        "randevuSaati": "13:00",
+        "hizmetTuru": "Masaj Terapisi",
+        "ucretMiktari": 1200,
+        "maliyetMiktari": 450,
+        "randevuDurumu": "Tamamlandı"
+    },
+    {
+        "randevuId": 19,
+        "musteriAdi": "Tolga Güler",
+        "randevuTarihi": "20.11.2026",
+        "randevuSaati": "10:00",
+        "hizmetTuru": "Kişisel Antrenör",
+        "ucretMiktari": 700,
+        "maliyetMiktari": 250,
+        "randevuDurumu": "İptal Edildi"
+    },
+    {
+        "randevuId": 20,
+        "musteriAdi": "Aslıhan Avcı",
+        "randevuTarihi": "28.11.2026",
+        "randevuSaati": "11:00",
+        "hizmetTuru": "Yoga Seansı",
+        "ucretMiktari": 500,
+        "maliyetMiktari": 150,
+        "randevuDurumu": "Bekliyor"
+    },
+    {
+        "randevuId": 21,
+        "musteriAdi": "Deniz Bulut",
+        "randevuTarihi": "28.11.2026",
+        "randevuSaati": "14:00",
+        "hizmetTuru": "Fizyoterapi",
+        "ucretMiktari": 1500,
+        "maliyetMiktari": 600,
+        "randevuDurumu": "Bekliyor"
+    },
+    {
+        "randevuId": 22,
+        "musteriAdi": "Gizem Tan",
+        "randevuTarihi": "29.11.2026",
+        "randevuSaati": "10:00",
+        "hizmetTuru": "Diyetisyen Danışmanlığı",
+        "ucretMiktari": 800,
+        "maliyetMiktari": 300,
+        "randevuDurumu": "Bekliyor"
+    }
+]
