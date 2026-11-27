@@ -1,5 +1,7 @@
 import json
 import os
+import numpy as np
+import pandas as pd
 
 class temelRandevu:
     def __init__(self, randevuId, musteriAdi, randevuTarihi, randevuSaati):
@@ -254,6 +256,69 @@ def randevuTamamla(randevuListesi):
         dosyayaKaydet(randevuListesi)
         print(f"{tamamId} numaralı randevu başarıyla tamamlandı olarak işaretlendi.")
 
+def gelirVeKarHesapla(randevuListesi):
+    print("\n--- GELİR VE KÂR ANALİZ RAPORU ---")
+    tamamlananlar = []
+    for r in randevuListesi:
+        if r.randevuDurumu == "Tamamlandı":
+            tamamlananlar.append(r)
+
+    if len(tamamlananlar) == 0:
+        print("Analiz yapabilmek için henüz tamamlanmış bir randevu bulunmuyor.")
+        return
+
+    ucretListesi = []
+    maliyetListesi = []
+    tabloVerisi = []
+
+    for r in tamamlananlar:
+        ucretListesi.append(r.ucretMiktari)
+        maliyetListesi.append(r.maliyetMiktari)
+        tabloVerisi.append({
+            "Hizmet": r.hizmetTuru,
+            "Gelir": r.ucretMiktari,
+            "Maliyet": r.maliyetMiktari,
+            "Kar": r.ucretMiktari - r.maliyetMiktari
+        })
+
+    ucretlerDizisi = np.array(ucretListesi)
+    maliyetlerDizisi = np.array(maliyetListesi)
+
+    toplamGelir = float(np.sum(ucretlerDizisi))
+    toplamMaliyet = float(np.sum(maliyetlerDizisi))
+    toplamKar = toplamGelir - toplamMaliyet
+    ortalamaUcret = float(np.mean(ucretlerDizisi))
+
+    if toplamGelir > 0:
+        karYuzdesi = (toplamKar / toplamGelir) * 100
+    else:
+        karYuzdesi = 0
+
+    print("\n" + "=" * 50)
+    print("      GENEL FİNANSAL RAPOR (NumPy İle)")
+    print("=" * 50)
+    print(f"Tamamlanan Hizmet Sayısı : {len(tamamlananlar)}")
+    print(f"Toplam Kazanılan Gelir   : {toplamGelir:.2f} TL")
+    print(f"Toplam Hizmet Maliyeti   : {toplamMaliyet:.2f} TL")
+    print(f"Toplam Net Kâr           : {toplamKar:.2f} TL")
+    print(f"Genel Kâr Yüzdesi        : %{karYuzdesi:.2f}")
+    print(f"Hizmet Başı Ortalama Gelir: {ortalamaUcret:.2f} TL")
+    print("=" * 50)
+
+    print("\n" + "=" * 65)
+    print("       HİZMETLERE GÖRE DETAYLI DAĞILIM (Pandas İle)")
+    print("=" * 65)
+    veriTablosu = pd.DataFrame(tabloVerisi)
+    ozetTablo = veriTablosu.groupby("Hizmet").agg(
+        Adet=("Gelir", "count"),
+        Gelir=("Gelir", "sum"),
+        Kar=("Kar", "sum")
+    ).reset_index()
+
+    ozetTablo.columns = ["Hizmet Türü", "Tamamlanan Adet", "Toplam Gelir (TL)", "Toplam Kâr (TL)"]
+    print(ozetTablo.to_string(index=False))
+    print("=" * 65)
+
 def anaMenu():
     randevuListesi = dosyadanYukle()
     while True:
@@ -265,9 +330,11 @@ def anaMenu():
         print("3 - Randevu Ara (Müşteri Adına Göre)")
         print("4 - Randevu İptal Et")
         print("5 - Randevu Tamamla")
+        print("6 - Gelir ve Kâr Hesapla (NumPy & Pandas)")
         print("0 - Çıkış")
         print("=" * 48)
-        secim = input("Lütfen bir işlem seçiniz (0-5): ").strip()
+        secim = input("Lütfen bir işlem seçiniz (0-6): ").strip()
+
         if secim == "1":
             randevuEkle(randevuListesi)
         elif secim == "2":
@@ -278,11 +345,13 @@ def anaMenu():
             randevuIptalEt(randevuListesi)
         elif secim == "5":
             randevuTamamla(randevuListesi)
+        elif secim == "6":
+            gelirVeKarHesapla(randevuListesi)
         elif secim == "0":
             print("\nProgram kapatılıyor. İyi günler dileriz!")
             break
         else:
-            print("\nHATA: Geçersiz bir tuşlama yaptınız, lütfen 0-5 arasında bir numara giriniz.")
+            print("\nHATA: Geçersiz bir tuşlama yaptınız, lütfen 0-6 arasında bir numara giriniz.")
 
 if __name__ == "__main__":
     anaMenu()
