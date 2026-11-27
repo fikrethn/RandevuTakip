@@ -1,3 +1,6 @@
+import json
+import os
+
 class temelRandevu:
     def __init__(self, randevuId, musteriAdi, randevuTarihi, randevuSaati):
         self.randevuId = randevuId
@@ -74,6 +77,49 @@ def saatCakismasiVarMi(randevuListesi, kontrolTarihi, kontrolSaati):
                 return True
     return False
 
+def dosyadanYukle():
+    randevuListesi = []
+    if not os.path.exists("randevular.json"):
+        return randevuListesi
+    try:
+        with open("randevular.json", "r", encoding="utf-8") as dosya:
+            kayitVerisi = json.load(dosya)
+            for k in kayitVerisi:
+                randevuNesnesi = saglikRandevusu(
+                    k["randevuId"],
+                    k["musteriAdi"],
+                    k["randevuTarihi"],
+                    k["randevuSaati"],
+                    k["hizmetTuru"],
+                    k["ucretMiktari"],
+                    k["maliyetMiktari"],
+                    k["randevuDurumu"]
+                )
+                randevuListesi.append(randevuNesnesi)
+    except:
+        print("Uyarı: randevular.json dosyası okunurken hata oluştu!")
+    return randevuListesi
+
+def dosyayaKaydet(randevuListesi):
+    try:
+        kaydedilecekListe = []
+        for r in randevuListesi:
+            sozlukVeri = {
+                "randevuId": r.randevuId,
+                "musteriAdi": r.musteriAdi,
+                "randevuTarihi": r.randevuTarihi,
+                "randevuSaati": r.randevuSaati,
+                "hizmetTuru": r.hizmetTuru,
+                "ucretMiktari": r.ucretMiktari,
+                "maliyetMiktari": r.maliyetMiktari,
+                "randevuDurumu": r.randevuDurumu
+            }
+            kaydedilecekListe.append(sozlukVeri)
+        with open("randevular.json", "w", encoding="utf-8") as dosya:
+            json.dump(kaydedilecekListe, dosya, ensure_ascii=False, indent=4)
+    except:
+        print("Uyarı: Dosya kaydedilirken bir hata meydana geldi!")
+
 def yeniIdBul(randevuListesi):
     if len(randevuListesi) == 0:
         return 1
@@ -115,6 +161,7 @@ def randevuEkle(randevuListesi):
     yeniId = yeniIdBul(randevuListesi)
     yeniRandevu = saglikRandevusu(yeniId, musteriAdi, randevuTarihi, randevuSaati, hizmetAdi, ucret, maliyet, "Bekliyor")
     randevuListesi.append(yeniRandevu)
+    dosyayaKaydet(randevuListesi)
     print(f"\nRandevu başarıyla oluşturuldu! Randevu ID: {yeniId}")
 
 def randevulariListele(randevuListesi):
@@ -177,6 +224,7 @@ def randevuIptalEt(randevuListesi):
         print("HATA: Tamamlanmış olan randevular iptal edilemez!")
     else:
         hedefRandevu.randevuDurumu = "İptal Edildi"
+        dosyayaKaydet(randevuListesi)
         print(f"{iptalId} numaralı randevu başarıyla iptal edildi.")
 
 def randevuTamamla(randevuListesi):
@@ -203,10 +251,11 @@ def randevuTamamla(randevuListesi):
         print("HATA: İptal edilmiş bir randevu tamamlandı olarak işaretlenemez!")
     else:
         hedefRandevu.randevuDurumu = "Tamamlandı"
+        dosyayaKaydet(randevuListesi)
         print(f"{tamamId} numaralı randevu başarıyla tamamlandı olarak işaretlendi.")
 
 def anaMenu():
-    randevuListesi = []
+    randevuListesi = dosyadanYukle()
     while True:
         print("\n" + "=" * 48)
         print("   SAĞLIKLI YAŞAM MERKEZİ RANDEVU SİSTEMİ")
@@ -230,7 +279,10 @@ def anaMenu():
         elif secim == "5":
             randevuTamamla(randevuListesi)
         elif secim == "0":
+            print("\nProgram kapatılıyor. İyi günler dileriz!")
             break
+        else:
+            print("\nHATA: Geçersiz bir tuşlama yaptınız, lütfen 0-5 arasında bir numara giriniz.")
 
 if __name__ == "__main__":
     anaMenu()
